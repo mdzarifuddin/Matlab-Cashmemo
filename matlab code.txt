@@ -1,0 +1,74 @@
+pop up code
+
+1st method:
+
+contents = cellstr(get(hObject,'String'))
+pop=contents{get(hObject,'Value')}
+
+if(strcmp(pop,'Pop-up Menu'))
+        set(handles.text2,'string','25');
+elseif(strcmp(pop,'book'))       
+        set(handles.text2,'string','30');
+elseif(strcmp(pop,'pen'))  
+        set(handles.text2,'string','35');
+end
+
+
+2nd method:
+
+contents = cellstr(get(hObject,'String'))
+pop=contents{get(hObject,'Value')}
+
+switch pop
+   case 'Pop-up Menu'
+   set(handles.text2,'string','500');
+   case 'book' 
+  set(handles.text2,'string','300');
+   case 'pen' 
+   set(handles.text2,'string','5');
+end
+
+
+table code:
+
+function pushbutton1_Callback(hObject, eventdata, handles)
+% hObject    handle to pushbutton1 (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    structure with handles and user data (see GUIDATA)
+data=get(handles.uitable1, 'data');
+
+data(end+1,:)={0};
+
+set(handles.uitable1, 'data', data);
+
+% --- Executes on button press in pushbutton2.
+function pushbutton2_Callback(hObject, eventdata, handles)
+% hObject    handle to pushbutton2 (see GCBO)
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    structure with handles and user data (see GUIDATA)
+data = get(handles.uitable1, 'data');
+data(end-1,:)=[ ];
+set(handles.uitable1, 'data', data);
+
+
+row & column setting:
+
+function save27_OpeningFcn(hObject, eventdata, handles, varargin)
+% This function has no output args, see OutputFcn.
+% hObject    handle to figure
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    structure with handles and user data (see GUIDATA)
+% varargin   command line arguments to save27 (see VARARGIN)
+Ncolumns=4
+Nrows=1
+set(handles.uitable1,'Data',cell(Nrows,Ncolumns))
+
+% Choose default command line output for save27
+handles.output = hObject;
+
+% Update handles structure
+guidata(hObject, handles);
+
+% UIWAIT makes save27 wait for user response (see UIRESUME)
+% uiwait(handles.figure1);
+

@@ -1,0 +1,48 @@
+function halftest_OpeningFcn(hObject, eventdata, handles, varargin)
+% This function has no output args, see OutputFcn.
+% hObject    handle to figure
+% eventdata  reserved - to be defined in a future version of MATLAB
+% handles    structure with handles and user data (see GUIDATA)
+% varargin   command line arguments to halftest (see VARARGIN)
+data=get(handles.uitable3,'Data');
+data(:,:)=[];
+set(handles.uitable3,'Data',data);
+% Choose default command line output for halftest
+handles.output = hObject;
+
+% Update handles structure
+guidata(hObject, handles);
+
+
+
+put table value:
+
+
+name=get(handles.edit1,'string');
+uprice=get(handles.edit2,'string');
+quantity=get(handles.edit3,'string');
+data=get(handles.uitable3,'Data');
+ if isempty(data)
+      data{1,1}=name;
+      data{1,2}=uprice;
+      data{1,3}=quantity;
+ else 
+      data{end+1,1}=name;
+      data{end,2}=uprice;
+      data{end,3}=quantity;
+    end
+set(handles.uitable3,'Data',data);
+set(handles.edit1,'string','');
+set(handles.edit2,'string','');
+set(handles.edit3,'string','');
+
+remove last row:
+
+data = get(handles.uitable3, 'data');
+data(end,:)=[ ];
+set(handles.uitable3, 'data', data);
+
+
+date:
+f=datestr(now,'yyyy-mm-dd_HH:MM:SS');
+%set(handles.text5,'string',f);

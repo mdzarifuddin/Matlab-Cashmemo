@@ -1,0 +1,15 @@
+# MATLAB autosave & temp
+*.asv
+*.m~
+*.mex*
+*.slxc
+slprj/
+
+# OS
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# MS Office temp
+~$*.docx
+~$*.xls*
